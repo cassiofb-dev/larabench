@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]>=2.0
+asyncpg
+psycopg[binary]
+alembic
+bcrypt
+pyjwt
+pydantic

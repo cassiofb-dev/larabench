@@ -1,0 +1,14 @@
+.git
+results/raw/
+results/*.csv
+results/*.html
+results/*.log
+**/__pycache__/
+**/.env
+frameworks/laravel-go/bin/
+frameworks/laravel-rust/target/
+frameworks/*/node_modules/
+frameworks/*/vendor/
+frameworks/*/frankenphp
+frameworks/*/rr
+frameworks/nestjs/dist/

@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        BigInt   @id @default(autoincrement())
+  username  String   @unique @db.VarChar(100)
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("users")
+}
+
+model Institution {
+  id          BigInt       @id @default(autoincrement())
+  code        String       @unique @db.VarChar(32)
+  name        String       @db.VarChar(160)
+  country     String       @db.Char(2)
+  swiftCode   String       @map("swift_code") @db.VarChar(16)
+  status      String       @db.VarChar(24)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  customers   Customer[]
+  accounts    Account[]
+  settlements Settlement[]
+
+  @@index([country], map: "idx_institutions_country")
+  @@map("institutions")
+}
+
+model Customer {
+  id            BigInt      @id @default(autoincrement())
+  institutionId BigInt      @map("institution_id")
+  taxId         String      @map("tax_id") @db.VarChar(40)
+  fullName      String      @map("full_name") @db.VarChar(160)
+  email         String      @db.VarChar(200)
+  riskTier      String      @map("risk_tier") @db.VarChar(16)
+  status        String      @db.VarChar(24)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  institution   Institution @relation(fields: [institutionId], references: [id])
+  accounts      Account[]
+
+  @@index([institutionId], map: "idx_customers_institution_id")
+  @@index([riskTier], map: "idx_customers_risk_tier")
+  @@map("customers")
+}
+
+model Account {
+  id            BigInt        @id @default(autoincrement())
+  customerId    BigInt        @map("customer_id")
+  institutionId BigInt        @map("institution_id")
+  accountNumber String        @map("account_number") @db.VarChar(40)
+  accountType   String        @map("account_type") @db.VarChar(24)
+  currency      String        @db.Char(3)
+  balanceCents  BigInt        @map("balance_cents")
+  status        String        @db.VarChar(24)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  institution   Institution   @relation(fields: [institutionId], references: [id])
+  ledgerEntries LedgerEntry[]
+  settlements   Settlement[]
+
+  @@index([customerId], map: "idx_accounts_customer_id")
+  @@index([institutionId], map: "idx_accounts_institution_id")
+  @@index([currency, accountType], map: "idx_accounts_currency_type")
+  @@map("accounts")
+}
+
+model LedgerEntry {
+  id            BigInt       @id @default(autoincrement())
+  accountId     BigInt       @map("account_id")
+  referenceCode String       @map("reference_code") @db.VarChar(48)
+  entryType     String       @map("entry_type") @db.VarChar(16)
+  amountCents   BigInt       @map("amount_cents")
+  currency      String       @db.Char(3)
+  category      String       @db.VarChar(32)
+  description   String       @db.Text
+  occurredAt    DateTime     @map("occurred_at") @db.Timestamptz(6)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  account       Account      @relation(fields: [accountId], references: [id])
+  settlements   Settlement[]
+
+  @@index([accountId], map: "idx_ledger_entries_account_id")
+  @@index([occurredAt], map: "idx_ledger_entries_occurred_at")
+  @@map("ledger_entries")
+}
+
+model Settlement {
+  id                 BigInt      @id @default(autoincrement())
+  ledgerEntryId      BigInt      @map("ledger_entry_id")
+  accountId          BigInt      @map("account_id")
+  institutionId      BigInt      @map("institution_id")
+  status             String      @db.VarChar(24)
+  settledAmountCents BigInt      @map("settled_amount_cents")
+  feeCents           BigInt      @map("fee_cents")
+  settlementBatch    String      @map("settlement_batch") @db.VarChar(32)
+  settledAt          DateTime    @map("settled_at") @db.Timestamptz(6)
+  createdAt          DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  ledgerEntry        LedgerEntry @relation(fields: [ledgerEntryId], references: [id])
+  account            Account     @relation(fields: [accountId], references: [id])
+  institution        Institution @relation(fields: [institutionId], references: [id])
+
+  @@index([ledgerEntryId], map: "idx_settlements_ledger_entry_id")
+  @@index([accountId], map: "idx_settlements_account_id")
+  @@index([institutionId], map: "idx_settlements_institution_id")
+  @@index([status, settledAt], map: "idx_settlements_status_settled_at")
+  @@index([institutionId, status, settledAt], map: "idx_settlements_inst_status_settled_at")
+  @@map("settlements")
+}

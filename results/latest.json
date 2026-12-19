@@ -1,0 +1,1763 @@
+{
+  "generated_at": "2026-12-18T22:31:27.251612+00:00",
+  "config": {
+    "workers": 4,
+    "users": 20,
+    "spawn_rate": 10,
+    "duration": "12s",
+    "csv_limit": 5000,
+    "csv_users": 4,
+    "seed_rows": 1000000,
+    "scenarios": [
+      "hello",
+      "login",
+      "simple",
+      "paginated",
+      "complex",
+      "csv"
+    ]
+  },
+  "versions": {
+    "software": {
+      "ubuntu": "Ubuntu 26.04.1 LTS",
+      "ubuntu_codename": "resolute",
+      "ubuntu_version_id": "26.04",
+      "kernel": "7.3.9-1-cachyos",
+      "arch": "x86_64",
+      "cpu_count": 16,
+      "memory_gb": 31.26,
+      "postgresql": "psql (PostgreSQL) 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+      "php": "PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)",
+      "swoole": "6.3.2",
+      "nginx": "nginx version: nginx/1.28.3 (Ubuntu)",
+      "frankenphp": "FrankenPHP v1.14.2 PHP 8.6.1 Caddy v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+      "roadrunner": "rr version 3.5.0 (build time: 2026-12-15T16:41:22+0000, go1.27.5), OS: linux, arch: amd64",
+      "composer": "Composer version 2.11.4 2026-12-09 16:36:26",
+      "laravel_cli": "Laravel CLI 0.5.5",
+      "go": "go version go1.26.8 linux/amd64",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "node": "v22.22.1",
+      "npm": "9.2.0",
+      "python": "Python 3.14.4",
+      "locust": "locust 2.48.0 from /opt/venv/lib/python3.14/site-packages/locust (Python 3.14.4)"
+    },
+    "frameworks": {
+      "laravel-php": {
+        "runtime": "PHP-FPM + Nginx",
+        "orm": "Eloquent",
+        "packages": {
+          "laravel/framework": "v13.48.0"
+        }
+      },
+      "laravel-octane-frankenphp": {
+        "runtime": "FrankenPHP",
+        "orm": "Eloquent",
+        "packages": {
+          "laravel/framework": "v13.48.0",
+          "laravel/octane": "v2.28.0"
+        }
+      },
+      "laravel-octane-swoole": {
+        "runtime": "Swoole",
+        "orm": "Eloquent",
+        "packages": {
+          "laravel/framework": "v13.48.0",
+          "laravel/octane": "v2.28.0"
+        }
+      },
+      "laravel-octane-roadrunner": {
+        "runtime": "RoadRunner",
+        "orm": "Eloquent",
+        "packages": {
+          "laravel/framework": "v13.48.0",
+          "laravel/octane": "v2.28.0",
+          "spiral/roadrunner-cli": "3.1.1",
+          "spiral/roadrunner-http": "v4.2.3"
+        }
+      },
+      "laravel-go": {
+        "runtime": "Go net/http",
+        "orm": "Laravel Go Models",
+        "packages": {
+          "github.com/cenkalti/backoff/v5": "v5.0.3",
+          "github.com/cespare/xxhash/v2": "v2.3.0",
+          "github.com/gabriel-vasile/mimetype": "v1.4.16",
+          "github.com/gertd/go-pluralize": "v0.2.1",
+          "github.com/go-logr/logr": "v1.4.4",
+          "github.com/go-logr/stdr": "v1.2.2",
+          "github.com/google/go-cmp": "v0.7.0",
+          "github.com/google/uuid": "v1.6.0",
+          "github.com/grpc-ecosystem/grpc-gateway/v2": "v2.30.0",
+          "github.com/jackc/pgpassfile": "v1.0.0",
+          "github.com/jackc/pgservicefile": "v0.0.0-20240606120523-5a60cdf6a761",
+          "github.com/jackc/pgx/v5": "v5.12.0",
+          "github.com/jackc/puddle/v2": "v2.2.3",
+          "github.com/joho/godotenv": "v1.5.1",
+          "github.com/redis/go-redis/v9": "v9.23.0",
+          "github.com/rs/cors": "v1.11.1"
+        }
+      },
+      "laravel-rust": {
+        "runtime": "Tokio + Axum",
+        "orm": "Laravel Rust Models",
+        "packages": {
+          "axum": "0.8.9",
+          "bcrypt": "0.19.3",
+          "laravel-rust": "0.4.0",
+          "laravel-rust-cache": "0.4.0",
+          "laravel-rust-client": "0.4.0",
+          "laravel-rust-console": "0.4.0",
+          "laravel-rust-core": "0.4.0",
+          "laravel-rust-database": "0.4.0",
+          "laravel-rust-database-macros": "0.4.0",
+          "laravel-rust-events": "0.4.0",
+          "laravel-rust-feature": "0.4.0",
+          "laravel-rust-http": "0.4.0",
+          "laravel-rust-http-macros": "0.4.0",
+          "laravel-rust-macro-support": "0.4.0",
+          "laravel-rust-macros": "0.4.0",
+          "laravel-rust-model-macros": "0.4.0",
+          "laravel-rust-notifications": "0.4.0",
+          "laravel-rust-queue": "0.4.0",
+          "laravel-rust-queue-macros": "0.4.0",
+          "laravel-rust-redis": "0.4.0",
+          "laravel-rust-schedule": "0.4.0",
+          "laravel-rust-search": "0.4.0",
+          "laravel-rust-validation-macros": "0.4.0",
+          "laravel-rust-workflow": "0.4.0",
+          "laravel-vite-rust": "0.1.1",
+          "serde": "1.0.230",
+          "serde_json": "1.0.157",
+          "tokio": "1.54.2"
+        }
+      },
+      "nestjs": {
+        "runtime": "Node.js",
+        "orm": "TypeORM",
+        "packages": {
+          "@nestjs/core": "11.2.14",
+          "@nestjs/common": "11.2.14",
+          "@nestjs/platform-express": "11.2.14",
+          "@nestjs/typeorm": "11.0.3",
+          "typeorm": "0.3.31",
+          "pg": "8.23.1",
+          "bcryptjs": "3.0.3",
+          "jsonwebtoken": "9.0.3"
+        }
+      },
+      "express": {
+        "runtime": "Node.js",
+        "orm": "Prisma",
+        "packages": {
+          "express": "5.3.0",
+          "@prisma/client": "6.19.3",
+          "prisma": "6.19.3",
+          "bcryptjs": "3.0.3",
+          "jsonwebtoken": "9.0.3"
+        }
+      },
+      "fastapi": {
+        "runtime": "Uvicorn (async)",
+        "orm": "SQLAlchemy 2.0",
+        "packages": {
+          "fastapi": "0.168.3",
+          "uvicorn": "0.58.0",
+          "SQLAlchemy": "2.1.10",
+          "asyncpg": "0.32.0",
+          "psycopg": "3.3.10",
+          "alembic": "1.20.1",
+          "bcrypt": "5.1.0",
+          "PyJWT": "2.15.1",
+          "pydantic": "2.14.4"
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "laravel-php",
+      "label": "Laravel PHP (FPM + Nginx)",
+      "scenarios": {
+        "hello": {
+          "requests": 42791,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 3596.75,
+          "avg_ms": 5.06,
+          "min_ms": 2.5,
+          "p50_ms": 5.0,
+          "p95_ms": 6.0,
+          "p99_ms": 7.0,
+          "max_ms": 18.88,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 769.9,
+            "ram_peak_mb": 770.84,
+            "cpu_avg_pct": 1279.69,
+            "cpu_peak_pct": 1426.7,
+            "samples": 48
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 3152,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 264.82,
+          "avg_ms": 58.31,
+          "min_ms": 49.61,
+          "p50_ms": 58.0,
+          "p95_ms": 63.0,
+          "p99_ms": 67.0,
+          "max_ms": 84.25,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 874.02,
+            "ram_peak_mb": 874.83,
+            "cpu_avg_pct": 1306.76,
+            "cpu_peak_pct": 1434.1,
+            "samples": 48
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 7173,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 602.19,
+          "avg_ms": 31.5,
+          "min_ms": 15.92,
+          "p50_ms": 29.0,
+          "p95_ms": 47.0,
+          "p99_ms": 50.0,
+          "max_ms": 83.29,
+          "avg_bytes": 25955.0,
+          "resources": {
+            "ram_avg_mb": 883.4,
+            "ram_peak_mb": 883.89,
+            "cpu_avg_pct": 964.03,
+            "cpu_peak_pct": 1048.6,
+            "samples": 48
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 6675,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 560.57,
+          "avg_ms": 33.79,
+          "min_ms": 16.11,
+          "p50_ms": 31.0,
+          "p95_ms": 50.0,
+          "p99_ms": 53.0,
+          "max_ms": 60.76,
+          "avg_bytes": 33265.5,
+          "resources": {
+            "ram_avg_mb": 884.16,
+            "ram_peak_mb": 884.41,
+            "cpu_avg_pct": 992.44,
+            "cpu_peak_pct": 1080.8,
+            "samples": 47
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 149,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 12.76,
+          "avg_ms": 766.69,
+          "min_ms": 335.84,
+          "p50_ms": 650.0,
+          "p95_ms": 1400.0,
+          "p99_ms": 1400.0,
+          "max_ms": 1487.31,
+          "avg_bytes": 1335.5,
+          "resources": {
+            "ram_avg_mb": 891.85,
+            "ram_peak_mb": 892.09,
+            "cpu_avg_pct": 14.03,
+            "cpu_peak_pct": 31.3,
+            "samples": 48
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 567,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 47.67,
+          "avg_ms": 83.43,
+          "min_ms": 71.67,
+          "p50_ms": 79.0,
+          "p95_ms": 110.0,
+          "p99_ms": 120.0,
+          "max_ms": 128.76,
+          "avg_bytes": 1075615.0,
+          "resources": {
+            "ram_avg_mb": 900.18,
+            "ram_peak_mb": 905.39,
+            "cpu_avg_pct": 123.25,
+            "cpu_peak_pct": 156.0,
+            "samples": 48
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 0.332,
+        "seed_seconds": 45.48,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 25955
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 13255
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 20465
+        }
+      },
+      "idle_ram_mb": 506.7
+    },
+    {
+      "id": "laravel-octane-frankenphp",
+      "label": "Laravel Octane (FrankenPHP)",
+      "scenarios": {
+        "hello": {
+          "requests": 94330,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 7923.99,
+          "avg_ms": 2.24,
+          "min_ms": 0.68,
+          "p50_ms": 2.0,
+          "p95_ms": 3.0,
+          "p99_ms": 3.0,
+          "max_ms": 13.86,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 330.4,
+            "ram_peak_mb": 332.07,
+            "cpu_avg_pct": 471.16,
+            "cpu_peak_pct": 494.7,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 1080,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 90.77,
+          "avg_ms": 169.57,
+          "min_ms": 46.09,
+          "p50_ms": 180.0,
+          "p95_ms": 180.0,
+          "p99_ms": 180.0,
+          "max_ms": 185.78,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 331.19,
+            "ram_peak_mb": 331.89,
+            "cpu_avg_pct": 391.71,
+            "cpu_peak_pct": 403.1,
+            "samples": 49
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 7087,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 595.04,
+          "avg_ms": 32.11,
+          "min_ms": 9.04,
+          "p50_ms": 33.0,
+          "p95_ms": 36.0,
+          "p99_ms": 37.0,
+          "max_ms": 53.19,
+          "avg_bytes": 25955.0,
+          "resources": {
+            "ram_avg_mb": 435.02,
+            "ram_peak_mb": 529.69,
+            "cpu_avg_pct": 438.71,
+            "cpu_peak_pct": 458.8,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 5836,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 490.39,
+          "avg_ms": 38.94,
+          "min_ms": 10.51,
+          "p50_ms": 40.0,
+          "p95_ms": 43.0,
+          "p99_ms": 45.0,
+          "max_ms": 53.45,
+          "avg_bytes": 33266.7,
+          "resources": {
+            "ram_avg_mb": 549.52,
+            "ram_peak_mb": 565.34,
+            "cpu_avg_pct": 425.93,
+            "cpu_peak_pct": 446.7,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 127,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 10.67,
+          "avg_ms": 898.48,
+          "min_ms": 266.41,
+          "p50_ms": 890.0,
+          "p95_ms": 1100.0,
+          "p99_ms": 1200.0,
+          "max_ms": 1247.7,
+          "avg_bytes": 1370.4,
+          "resources": {
+            "ram_avg_mb": 565.38,
+            "ram_peak_mb": 565.73,
+            "cpu_avg_pct": 3.76,
+            "cpu_peak_pct": 8.0,
+            "samples": 49
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 619,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 52.17,
+          "avg_ms": 76.38,
+          "min_ms": 64.63,
+          "p50_ms": 72.0,
+          "p95_ms": 100.0,
+          "p99_ms": 110.0,
+          "max_ms": 112.65,
+          "avg_bytes": 1075615.0,
+          "resources": {
+            "ram_avg_mb": 761.15,
+            "ram_peak_mb": 898.29,
+            "cpu_avg_pct": 118.92,
+            "cpu_peak_pct": 135.5,
+            "samples": 49
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 0.342,
+        "seed_seconds": 45.086,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 25955
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 13255
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 20465
+        }
+      },
+      "idle_ram_mb": 323.95
+    },
+    {
+      "id": "laravel-octane-swoole",
+      "label": "Laravel Octane (Swoole)",
+      "scenarios": {
+        "hello": {
+          "requests": 77178,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 6487.19,
+          "avg_ms": 2.9,
+          "min_ms": 0.63,
+          "p50_ms": 3.0,
+          "p95_ms": 3.0,
+          "p99_ms": 4.0,
+          "max_ms": 74.42,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 1122.4,
+            "ram_peak_mb": 1141.02,
+            "cpu_avg_pct": 142.15,
+            "cpu_peak_pct": 411.7,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 1180,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 99.18,
+          "avg_ms": 155.15,
+          "min_ms": 56.81,
+          "p50_ms": 160.0,
+          "p95_ms": 160.0,
+          "p99_ms": 160.0,
+          "max_ms": 168.07,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 1178.39,
+            "ram_peak_mb": 1179.82,
+            "cpu_avg_pct": 387.32,
+            "cpu_peak_pct": 408.0,
+            "samples": 49
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 7784,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 654.3,
+          "avg_ms": 29.2,
+          "min_ms": 6.15,
+          "p50_ms": 30.0,
+          "p95_ms": 32.0,
+          "p99_ms": 35.0,
+          "max_ms": 117.17,
+          "avg_bytes": 25955.0,
+          "resources": {
+            "ram_avg_mb": 1178.23,
+            "ram_peak_mb": 1188.91,
+            "cpu_avg_pct": 324.99,
+            "cpu_peak_pct": 379.8,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 6393,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 537.38,
+          "avg_ms": 35.54,
+          "min_ms": 7.64,
+          "p50_ms": 36.0,
+          "p95_ms": 38.0,
+          "p99_ms": 42.0,
+          "max_ms": 125.3,
+          "avg_bytes": 33270.7,
+          "resources": {
+            "ram_avg_mb": 1184.47,
+            "ram_peak_mb": 1188.29,
+            "cpu_avg_pct": 327.45,
+            "cpu_peak_pct": 371.7,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 124,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 10.55,
+          "avg_ms": 918.59,
+          "min_ms": 227.77,
+          "p50_ms": 850.0,
+          "p95_ms": 1400.0,
+          "p99_ms": 1500.0,
+          "max_ms": 1577.66,
+          "avg_bytes": 1485.6,
+          "resources": {
+            "ram_avg_mb": 1168.62,
+            "ram_peak_mb": 1189.38,
+            "cpu_avg_pct": 2.79,
+            "cpu_peak_pct": 7.8,
+            "samples": 49
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 538,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 45.4,
+          "avg_ms": 87.69,
+          "min_ms": 69.15,
+          "p50_ms": 83.0,
+          "p95_ms": 110.0,
+          "p99_ms": 130.0,
+          "max_ms": 406.86,
+          "avg_bytes": 1075615.0,
+          "resources": {
+            "ram_avg_mb": 1201.0,
+            "ram_peak_mb": 1213.86,
+            "cpu_avg_pct": 217.4,
+            "cpu_peak_pct": 260.8,
+            "samples": 49
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 0.342,
+        "seed_seconds": 45.055,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 25955
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 13255
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 20465
+        }
+      },
+      "idle_ram_mb": 1113.72
+    },
+    {
+      "id": "laravel-octane-roadrunner",
+      "label": "Laravel Octane (RoadRunner)",
+      "scenarios": {
+        "hello": {
+          "requests": 39911,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 3354.83,
+          "avg_ms": 5.64,
+          "min_ms": 0.76,
+          "p50_ms": 3.0,
+          "p95_ms": 10.0,
+          "p99_ms": 40.0,
+          "max_ms": 277.01,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 493.35,
+            "ram_peak_mb": 547.64,
+            "cpu_avg_pct": 263.34,
+            "cpu_peak_pct": 449.1,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 1140,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 95.82,
+          "avg_ms": 160.54,
+          "min_ms": 68.75,
+          "p50_ms": 160.0,
+          "p95_ms": 180.0,
+          "p99_ms": 240.0,
+          "max_ms": 443.22,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 552.6,
+            "ram_peak_mb": 555.66,
+            "cpu_avg_pct": 382.92,
+            "cpu_peak_pct": 410.1,
+            "samples": 49
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 8395,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 705.53,
+          "avg_ms": 27.01,
+          "min_ms": 6.01,
+          "p50_ms": 25.0,
+          "p95_ms": 43.0,
+          "p99_ms": 49.0,
+          "max_ms": 312.83,
+          "avg_bytes": 25955.0,
+          "resources": {
+            "ram_avg_mb": 545.86,
+            "ram_peak_mb": 560.3,
+            "cpu_avg_pct": 326.91,
+            "cpu_peak_pct": 386.3,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 7312,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 614.24,
+          "avg_ms": 31.1,
+          "min_ms": 6.59,
+          "p50_ms": 30.0,
+          "p95_ms": 40.0,
+          "p99_ms": 46.0,
+          "max_ms": 305.74,
+          "avg_bytes": 33265.9,
+          "resources": {
+            "ram_avg_mb": 550.77,
+            "ram_peak_mb": 558.04,
+            "cpu_avg_pct": 325.59,
+            "cpu_peak_pct": 378.2,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 130,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 11.08,
+          "avg_ms": 874.96,
+          "min_ms": 252.38,
+          "p50_ms": 870.0,
+          "p95_ms": 1100.0,
+          "p99_ms": 1270.0,
+          "max_ms": 1270.82,
+          "avg_bytes": 1244.9,
+          "resources": {
+            "ram_avg_mb": 558.45,
+            "ram_peak_mb": 562.28,
+            "cpu_avg_pct": 5.05,
+            "cpu_peak_pct": 43.7,
+            "samples": 49
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 608,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 51.13,
+          "avg_ms": 78.0,
+          "min_ms": 64.41,
+          "p50_ms": 72.0,
+          "p95_ms": 100.0,
+          "p99_ms": 140.0,
+          "max_ms": 343.14,
+          "avg_bytes": 1075615.0,
+          "resources": {
+            "ram_avg_mb": 596.03,
+            "ram_peak_mb": 615.47,
+            "cpu_avg_pct": 111.68,
+            "cpu_peak_pct": 143.0,
+            "samples": 49
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 0.341,
+        "seed_seconds": 44.867,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 25955
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 13255
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 20465
+        }
+      },
+      "idle_ram_mb": 539.18
+    },
+    {
+      "id": "laravel-go",
+      "label": "Laravel Go",
+      "scenarios": {
+        "hello": {
+          "requests": 121135,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 10182.57,
+          "avg_ms": 1.2,
+          "min_ms": 0.44,
+          "p50_ms": 1.0,
+          "p95_ms": 2.0,
+          "p99_ms": 2.0,
+          "max_ms": 13.53,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 47.29,
+            "ram_peak_mb": 48.21,
+            "cpu_avg_pct": 37.21,
+            "cpu_peak_pct": 43.9,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 1052,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 88.53,
+          "avg_ms": 173.72,
+          "min_ms": 72.6,
+          "p50_ms": 170.0,
+          "p95_ms": 230.0,
+          "p99_ms": 250.0,
+          "max_ms": 276.31,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 49.09,
+            "ram_peak_mb": 50.44,
+            "cpu_avg_pct": 389.95,
+            "cpu_peak_pct": 403.0,
+            "samples": 49
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 84497,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 7101.22,
+          "avg_ms": 2.07,
+          "min_ms": 0.55,
+          "p50_ms": 2.0,
+          "p95_ms": 3.0,
+          "p99_ms": 4.0,
+          "max_ms": 14.54,
+          "avg_bytes": 25955.0,
+          "resources": {
+            "ram_avg_mb": 52.51,
+            "ram_peak_mb": 53.92,
+            "cpu_avg_pct": 304.03,
+            "cpu_peak_pct": 347.1,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 71891,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 6042.11,
+          "avg_ms": 2.71,
+          "min_ms": 0.72,
+          "p50_ms": 3.0,
+          "p95_ms": 4.0,
+          "p99_ms": 5.0,
+          "max_ms": 15.89,
+          "avg_bytes": 33264.9,
+          "resources": {
+            "ram_avg_mb": 59.35,
+            "ram_peak_mb": 60.87,
+            "cpu_avg_pct": 307.97,
+            "cpu_peak_pct": 335.0,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 182,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 15.37,
+          "avg_ms": 634.93,
+          "min_ms": 316.41,
+          "p50_ms": 620.0,
+          "p95_ms": 1300.0,
+          "p99_ms": 1300.0,
+          "max_ms": 1383.93,
+          "avg_bytes": 1315.8,
+          "resources": {
+            "ram_avg_mb": 57.58,
+            "ram_peak_mb": 59.45,
+            "cpu_avg_pct": 0.98,
+            "cpu_peak_pct": 8.0,
+            "samples": 49
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 697,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 58.58,
+          "avg_ms": 68.07,
+          "min_ms": 56.96,
+          "p50_ms": 63.0,
+          "p95_ms": 95.0,
+          "p99_ms": 99.0,
+          "max_ms": 101.16,
+          "avg_bytes": 1000615.0,
+          "resources": {
+            "ram_avg_mb": 77.16,
+            "ram_peak_mb": 87.21,
+            "cpu_avg_pct": 153.7,
+            "cpu_peak_pct": 171.5,
+            "samples": 49
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 0.033,
+        "seed_seconds": 44.272,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 25955
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 13255
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 18965
+        }
+      },
+      "idle_ram_mb": 45.91
+    },
+    {
+      "id": "laravel-rust",
+      "label": "Laravel Rust",
+      "scenarios": {
+        "hello": {
+          "requests": 120024,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 10086.9,
+          "avg_ms": 1.18,
+          "min_ms": 0.19,
+          "p50_ms": 1.0,
+          "p95_ms": 2.0,
+          "p99_ms": 2.0,
+          "max_ms": 13.9,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 43.61,
+            "ram_peak_mb": 46.75,
+            "cpu_avg_pct": 13.88,
+            "cpu_peak_pct": 20.0,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 3617,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 303.91,
+          "avg_ms": 50.84,
+          "min_ms": 46.36,
+          "p50_ms": 50.0,
+          "p95_ms": 54.0,
+          "p99_ms": 57.0,
+          "max_ms": 69.34,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 46.3,
+            "ram_peak_mb": 46.68,
+            "cpu_avg_pct": 1463.8,
+            "cpu_peak_pct": 1579.7,
+            "samples": 49
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 87437,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 7344.27,
+          "avg_ms": 2.11,
+          "min_ms": 0.61,
+          "p50_ms": 2.0,
+          "p95_ms": 3.0,
+          "p99_ms": 3.0,
+          "max_ms": 14.37,
+          "avg_bytes": 25955.0,
+          "resources": {
+            "ram_avg_mb": 50.24,
+            "ram_peak_mb": 50.94,
+            "cpu_avg_pct": 220.18,
+            "cpu_peak_pct": 259.2,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 67548,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 5676.74,
+          "avg_ms": 2.94,
+          "min_ms": 0.87,
+          "p50_ms": 3.0,
+          "p95_ms": 4.0,
+          "p99_ms": 5.0,
+          "max_ms": 15.8,
+          "avg_bytes": 33266.5,
+          "resources": {
+            "ram_avg_mb": 56.4,
+            "ram_peak_mb": 57.85,
+            "cpu_avg_pct": 308.86,
+            "cpu_peak_pct": 338.8,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 201,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 16.87,
+          "avg_ms": 575.54,
+          "min_ms": 199.88,
+          "p50_ms": 590.0,
+          "p95_ms": 900.0,
+          "p99_ms": 1100.0,
+          "max_ms": 1179.41,
+          "avg_bytes": 1303.7,
+          "resources": {
+            "ram_avg_mb": 55.94,
+            "ram_peak_mb": 56.2,
+            "cpu_avg_pct": 0.73,
+            "cpu_peak_pct": 4.0,
+            "samples": 49
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 671,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 56.51,
+          "avg_ms": 70.66,
+          "min_ms": 57.72,
+          "p50_ms": 66.0,
+          "p95_ms": 96.0,
+          "p99_ms": 110.0,
+          "max_ms": 141.98,
+          "avg_bytes": 1035615.0,
+          "resources": {
+            "ram_avg_mb": 126.68,
+            "ram_peak_mb": 163.05,
+            "cpu_avg_pct": 72.72,
+            "cpu_peak_pct": 83.7,
+            "samples": 49
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 0.071,
+        "seed_seconds": 44.122,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 25955
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 13255
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 19665
+        }
+      },
+      "idle_ram_mb": 44.76
+    },
+    {
+      "id": "nestjs",
+      "label": "NestJS (TypeORM)",
+      "scenarios": {
+        "hello": {
+          "requests": 73407,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 6167.48,
+          "avg_ms": 3.02,
+          "min_ms": 0.43,
+          "p50_ms": 2.0,
+          "p95_ms": 6.0,
+          "p99_ms": 8.0,
+          "max_ms": 40.24,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 195.13,
+            "ram_peak_mb": 207.36,
+            "cpu_avg_pct": 89.79,
+            "cpu_peak_pct": 107.7,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 217,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 18.24,
+          "avg_ms": 819.3,
+          "min_ms": 81.36,
+          "p50_ms": 710.0,
+          "p95_ms": 1400.0,
+          "p99_ms": 3800.0,
+          "max_ms": 5772.82,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 183.66,
+            "ram_peak_mb": 206.7,
+            "cpu_avg_pct": 98.56,
+            "cpu_peak_pct": 115.6,
+            "samples": 49
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 8679,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 729.48,
+          "avg_ms": 26.19,
+          "min_ms": 2.9,
+          "p50_ms": 27.0,
+          "p95_ms": 29.0,
+          "p99_ms": 31.0,
+          "max_ms": 108.08,
+          "avg_bytes": 25235.0,
+          "resources": {
+            "ram_avg_mb": 193.32,
+            "ram_peak_mb": 211.39,
+            "cpu_avg_pct": 102.17,
+            "cpu_peak_pct": 159.4,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 7433,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 624.78,
+          "avg_ms": 30.58,
+          "min_ms": 5.85,
+          "p50_ms": 32.0,
+          "p95_ms": 34.0,
+          "p99_ms": 37.0,
+          "max_ms": 91.97,
+          "avg_bytes": 32365.6,
+          "resources": {
+            "ram_avg_mb": 213.6,
+            "ram_peak_mb": 215.05,
+            "cpu_avg_pct": 95.03,
+            "cpu_peak_pct": 131.5,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 166,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 14.02,
+          "avg_ms": 700.69,
+          "min_ms": 235.46,
+          "p50_ms": 650.0,
+          "p95_ms": 1100.0,
+          "p99_ms": 1200.0,
+          "max_ms": 1229.29,
+          "avg_bytes": 1346.0,
+          "resources": {
+            "ram_avg_mb": 214.85,
+            "ram_peak_mb": 215.09,
+            "cpu_avg_pct": 2.93,
+            "cpu_peak_pct": 15.9,
+            "samples": 49
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 341,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 28.69,
+          "avg_ms": 138.33,
+          "min_ms": 63.69,
+          "p50_ms": 140.0,
+          "p95_ms": 190.0,
+          "p99_ms": 210.0,
+          "max_ms": 224.54,
+          "avg_bytes": 1020615.0,
+          "resources": {
+            "ram_avg_mb": 270.92,
+            "ram_peak_mb": 278.65,
+            "cpu_avg_pct": 110.57,
+            "cpu_peak_pct": 131.5,
+            "samples": 49
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 0.287,
+        "seed_seconds": 44.83,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 25235
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 12895
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 19365
+        }
+      },
+      "idle_ram_mb": 116.43
+    },
+    {
+      "id": "express",
+      "label": "Express (Prisma)",
+      "scenarios": {
+        "hello": {
+          "requests": 99610,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 8372.69,
+          "avg_ms": 2.03,
+          "min_ms": 0.42,
+          "p50_ms": 2.0,
+          "p95_ms": 4.0,
+          "p99_ms": 6.0,
+          "max_ms": 22.2,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 160.5,
+            "ram_peak_mb": 166.07,
+            "cpu_avg_pct": 98.71,
+            "cpu_peak_pct": 135.6,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 214,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 18.31,
+          "avg_ms": 824.91,
+          "min_ms": 544.14,
+          "p50_ms": 820.0,
+          "p95_ms": 1300.0,
+          "p99_ms": 1900.0,
+          "max_ms": 2588.94,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 153.64,
+            "ram_peak_mb": 166.15,
+            "cpu_avg_pct": 98.5,
+            "cpu_peak_pct": 103.7,
+            "samples": 49
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 10881,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 914.61,
+          "avg_ms": 20.89,
+          "min_ms": 6.63,
+          "p50_ms": 21.0,
+          "p95_ms": 25.0,
+          "p99_ms": 27.0,
+          "max_ms": 305.05,
+          "avg_bytes": 25235.0,
+          "resources": {
+            "ram_avg_mb": 186.57,
+            "ram_peak_mb": 196.26,
+            "cpu_avg_pct": 252.5,
+            "cpu_peak_pct": 302.7,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 9356,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 786.39,
+          "avg_ms": 24.3,
+          "min_ms": 2.52,
+          "p50_ms": 23.0,
+          "p95_ms": 36.0,
+          "p99_ms": 39.0,
+          "max_ms": 55.32,
+          "avg_bytes": 32365.8,
+          "resources": {
+            "ram_avg_mb": 196.34,
+            "ram_peak_mb": 196.54,
+            "cpu_avg_pct": 245.63,
+            "cpu_peak_pct": 287.0,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 180,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 15.2,
+          "avg_ms": 643.56,
+          "min_ms": 146.9,
+          "p50_ms": 630.0,
+          "p95_ms": 1000.0,
+          "p99_ms": 1200.0,
+          "max_ms": 1235.17,
+          "avg_bytes": 1318.1,
+          "resources": {
+            "ram_avg_mb": 176.52,
+            "ram_peak_mb": 196.57,
+            "cpu_avg_pct": 3.01,
+            "cpu_peak_pct": 11.9,
+            "samples": 49
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 66,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 5.56,
+          "avg_ms": 700.96,
+          "min_ms": 399.38,
+          "p50_ms": 710.0,
+          "p95_ms": 970.0,
+          "p99_ms": 1000.0,
+          "max_ms": 1004.46,
+          "avg_bytes": 1020615.0,
+          "resources": {
+            "ram_avg_mb": 975.78,
+            "ram_peak_mb": 1169.86,
+            "cpu_avg_pct": 219.96,
+            "cpu_peak_pct": 398.7,
+            "samples": 49
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 1.101,
+        "seed_seconds": 45.201,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 25235
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 12895
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 19365
+        }
+      },
+      "idle_ram_mb": 102.39
+    },
+    {
+      "id": "fastapi",
+      "label": "FastAPI (SQLAlchemy)",
+      "scenarios": {
+        "hello": {
+          "requests": 116704,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 9808.37,
+          "avg_ms": 1.48,
+          "min_ms": 0.51,
+          "p50_ms": 2.0,
+          "p95_ms": 2.0,
+          "p99_ms": 2.0,
+          "max_ms": 13.72,
+          "avg_bytes": 27.0,
+          "resources": {
+            "ram_avg_mb": 398.51,
+            "ram_peak_mb": 398.51,
+            "cpu_avg_pct": 81.15,
+            "cpu_peak_pct": 99.7,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "login": {
+          "requests": 1016,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 85.39,
+          "avg_ms": 179.6,
+          "min_ms": 46.65,
+          "p50_ms": 140.0,
+          "p95_ms": 330.0,
+          "p99_ms": 420.0,
+          "max_ms": 980.91,
+          "avg_bytes": 242.0,
+          "resources": {
+            "ram_avg_mb": 406.06,
+            "ram_peak_mb": 406.73,
+            "cpu_avg_pct": 390.21,
+            "cpu_peak_pct": 402.0,
+            "samples": 49
+          },
+          "users": 16
+        },
+        "simple": {
+          "requests": 15251,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 1281.82,
+          "avg_ms": 14.9,
+          "min_ms": 3.36,
+          "p50_ms": 15.0,
+          "p95_ms": 21.0,
+          "p99_ms": 24.0,
+          "max_ms": 48.3,
+          "avg_bytes": 27155.0,
+          "resources": {
+            "ram_avg_mb": 421.3,
+            "ram_peak_mb": 424.02,
+            "cpu_avg_pct": 380.63,
+            "cpu_peak_pct": 401.6,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "paginated": {
+          "requests": 12202,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 1025.59,
+          "avg_ms": 18.62,
+          "min_ms": 3.96,
+          "p50_ms": 16.0,
+          "p95_ms": 38.0,
+          "p99_ms": 42.0,
+          "max_ms": 88.31,
+          "avg_bytes": 34765.4,
+          "resources": {
+            "ram_avg_mb": 429.36,
+            "ram_peak_mb": 430.21,
+            "cpu_avg_pct": 361.2,
+            "cpu_peak_pct": 389.7,
+            "samples": 49
+          },
+          "users": 20
+        },
+        "complex": {
+          "requests": 157,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 13.34,
+          "avg_ms": 730.29,
+          "min_ms": 323.09,
+          "p50_ms": 600.0,
+          "p95_ms": 1300.0,
+          "p99_ms": 1374.0,
+          "max_ms": 1374.11,
+          "avg_bytes": 1378.1,
+          "resources": {
+            "ram_avg_mb": 430.78,
+            "ram_peak_mb": 430.83,
+            "cpu_avg_pct": 5.38,
+            "cpu_peak_pct": 15.7,
+            "samples": 49
+          },
+          "users": 10
+        },
+        "csv": {
+          "requests": 553,
+          "failures": 0,
+          "error_rate_pct": 0.0,
+          "rps": 46.46,
+          "avg_ms": 85.65,
+          "min_ms": 74.41,
+          "p50_ms": 82.0,
+          "p95_ms": 110.0,
+          "p99_ms": 120.0,
+          "max_ms": 124.45,
+          "avg_bytes": 1065616.0,
+          "resources": {
+            "ram_avg_mb": 473.03,
+            "ram_peak_mb": 476.93,
+            "cpu_avg_pct": 183.61,
+            "cpu_peak_pct": 213.9,
+            "samples": 49
+          },
+          "users": 4
+        }
+      },
+      "migrate_seed": {
+        "migrate_seconds": 0.366,
+        "seed_seconds": 45.009,
+        "row_counts": {
+          "institutions": 1000000,
+          "customers": 1000000,
+          "accounts": 1000000,
+          "ledger_entries": 1000000,
+          "settlements": 1000000
+        }
+      },
+      "smoke": {
+        "hello": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27
+        },
+        "login": {
+          "ok": true,
+          "status": 200,
+          "bytes": 242
+        },
+        "simple": {
+          "ok": true,
+          "status": 200,
+          "bytes": 27155
+        },
+        "paginated": {
+          "ok": true,
+          "status": 200,
+          "bytes": 13855
+        },
+        "complex": {
+          "ok": true,
+          "status": 200,
+          "bytes": 2175
+        },
+        "csv": {
+          "ok": true,
+          "status": 200,
+          "bytes": 20266
+        }
+      },
+      "idle_ram_mb": 398.42
+    }
+  ]
+}

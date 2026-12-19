@@ -1,0 +1,71 @@
+# Larabench ignore rules (unified across all 9 frameworks & Docker benchmarks)
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# PHP / Laravel / Octane
+frameworks/*/vendor/
+frameworks/*/storage/logs/*.log
+frameworks/*/storage/framework/cache/data/*
+frameworks/*/storage/framework/sessions/*
+frameworks/*/storage/framework/views/*.php
+frameworks/*/storage/app/private/*
+frameworks/*/bootstrap/cache/*.php
+frameworks/*/public/hot
+frameworks/*/public/build/
+frameworks/*/public/storage
+frameworks/*/frankenphp
+frameworks/*/rr
+frameworks/*/.rr.yaml.bak
+frameworks/*/.phpunit.result.cache
+*.sqlite
+*.sqlite-journal
+
+# Go / Laravel Go
+frameworks/laravel-go/bin/
+frameworks/laravel-go/storage/logs/*.log
+frameworks/laravel-go/storage/app/private/*
+frameworks/laravel-go/public/build/
+frameworks/laravel-go/server
+
+# Rust / Laravel Rust
+frameworks/laravel-rust/target/
+frameworks/laravel-rust/storage/logs/*.log
+frameworks/laravel-rust/storage/app/private/*
+frameworks/laravel-rust/public/build/
+
+# Node.js / NestJS / Express
+frameworks/*/node_modules/
+frameworks/*/dist/
+frameworks/*/build/
+frameworks/*/src/generated/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python / FastAPI / Locust
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Benchmark temporary artifacts (keep committed JSON/MD summaries)
+results/raw/
+results/*.csv
+results/*.html
+results/*.log
+/tmp/

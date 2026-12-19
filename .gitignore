@@ -44,11 +44,13 @@ frameworks/laravel-rust/storage/logs/*.log
 frameworks/laravel-rust/storage/app/private/*
 frameworks/laravel-rust/public/build/
 
-# Node.js / NestJS / Express
+# Node.js / NestJS / Express / Frontend
 frameworks/*/node_modules/
 frameworks/*/dist/
 frameworks/*/build/
 frameworks/*/src/generated/
+frontend/node_modules/
+frontend/dist/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
